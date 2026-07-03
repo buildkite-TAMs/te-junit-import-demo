@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A checked-in reference of the exact shape the pipeline produces and uploads.
+     The pipeline generates its own junit.xml at build time; this file is just so
+     you can see the format. The two mandatory <testcase> attributes are
+     `classname` and `name`. -->
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="4" time="0.009">
+    <testcase classname="tests.test_temperature" name="test_freezing_point" time="0.000"/>
+    <testcase classname="tests.test_temperature" name="test_boiling_point" time="0.000"/>
+    <testcase classname="tests.test_temperature" name="test_body_temperature" time="0.000"/>
+    <testcase classname="tests.test_temperature" name="test_round_trip" time="0.000"/>
+  </testsuite>
+</testsuites>

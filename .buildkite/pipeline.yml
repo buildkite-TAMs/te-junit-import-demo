@@ -1,0 +1,31 @@
+# Generic JUnit XML import → Buildkite Test Engine demo pipeline.
+#
+# The teaching goal: ANY tool that emits JUnit XML can feed Test Engine. Here we
+# use pytest, but the upload step (curl → analytics-api) is framework-agnostic.
+#
+# The upload token is pulled from a Buildkite cluster secret
+# (JUNIT_ANALYTICS_TOKEN) at job start — never committed, never a plain env var.
+# Secret env names can't start with BUILDKITE/BK, hence JUNIT_ANALYTICS_TOKEN.
+#
+# The actual work lives in a committed script (.buildkite/steps/run.sh). Script
+# file contents are NOT interpolated by `buildkite-agent pipeline upload`, so the
+# secret and CI vars are safe as plain single-$ inside the script. (If you inline
+# the command here instead, you MUST escape the secret as $$JUNIT_ANALYTICS_TOKEN
+# — single-$ would be interpolated to empty at upload time, before the secret
+# exists, and silently upload nothing.)
+steps:
+  - label: ":junit: JUnit XML → Test Engine"
+    key: "junit-import"
+    command: ".buildkite/steps/run.sh"
+    secrets:
+      - JUNIT_ANALYTICS_TOKEN
+    plugins:
+      - docker#v5.13.0:
+          image: "python:3.12-slim"
+          # Pass the CI env (branch/commit/build id) + the secret into the container.
+          propagate-environment: true
+          environment:
+            - "JUNIT_ANALYTICS_TOKEN"
+            - "RUN_FLAKY_LAB"
+    agents:
+      queue: "aws"

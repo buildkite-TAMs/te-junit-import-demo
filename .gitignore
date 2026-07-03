@@ -1,0 +1,8 @@
+# Generated at build time by pytest --junitxml
+/junit.xml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
